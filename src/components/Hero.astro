@@ -1,0 +1,64 @@
+---
+const videoPath = "/Carpintería-moderna-img/VID-20260325-WA0190.mp4";
+const fallbackImage = "/Carpintería-moderna-img/mountbatten-june-2025-watermark-10.jpg";
+---
+
+<section class="relative h-screen w-full overflow-hidden">
+  <video
+    autoplay
+    loop
+    muted
+    playsinline
+    poster={fallbackImage}
+    class="absolute top-0 left-0 w-full h-full object-cover"
+  >
+    <source src={videoPath} type="video/mp4" />
+  </video>
+  
+  <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70"></div>
+  
+  <div class="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
+    <div class="overflow-hidden mb-4">
+      <span class="inline-block text-roble-light text-sm tracking-[0.4em] uppercase animate-slide-up" style="animation-delay: 0.1s;">
+        Diseño de Interiores & Carpintería Arquitectónica
+      </span>
+    </div>
+    
+    <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl text-white-pure max-w-5xl leading-[1.05] mb-6">
+      "La elegancia de la madera, sin las complicaciones de la obra tradicional"
+    </h1>
+    
+    <p class="text-white-pure/80 text-lg md:text-xl max-w-xl font-light mb-10">
+      Transformamos espacios con paneles de madera, iluminación LED integrada y acabados de alta gama. Procesos limpios, resultados extraordinarios.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row gap-4">
+      <a 
+        href="https://wa.me/18293430925?text=Hola,%20me%20interesa%20obtener%20una%20cotización%20para%20mi%20proyecto"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-nogal text-white-pure px-10 py-4 hover:bg-nogal-dark transition-all duration-300 text-sm tracking-wider uppercase font-medium"
+      >
+        Solicitar Cotización
+      </a>
+      <a 
+        href="/galeria"
+        class="border border-white-pure/60 text-white-pure px-10 py-4 hover:bg-white-pure hover:text-charcoal transition-all duration-300 text-sm tracking-wider uppercase"
+      >
+        Ver Proyectos
+      </a>
+    </div>
+  </div>
+  
+  <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white-pure to-transparent"></div>
+</section>
+
+<style>
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+  }
+</style>

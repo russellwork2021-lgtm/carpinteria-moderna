@@ -1,0 +1,74 @@
+---
+const faqs = [
+  {
+    pregunta: "¿Cuál es el tiempo de entrega de un proyecto?",
+    respuesta: "El tiempo de entrega varía según la complejidad del proyecto. Para proyectos residenciales típicos, el tiempo promedio es de 4-8 semanas desde la aprobación del diseño hasta la instalación final."
+  },
+  {
+    pregunta: "¿Qué tipo de garantía ofrecen?",
+    respuesta: "Ofrecemos garantía de 5 años en todos nuestros trabajos de carpintería. Además, utilizamos materiales de primera calidad de proveedores reconocidos."
+  },
+  {
+    pregunta: "¿Trabajan solo en Ciudad de México?",
+    respuesta: "Actualmente trabajamos principalmente en Ciudad de México y área metropolitana. Para proyectos fuera de esta zona, podemos discutir opciones de logística."
+  },
+  {
+    pregunta: "¿Incluyen el diseño en el presupuesto?",
+    respuesta: "Sí, el proceso de diseño está incluido en nuestro servicio. Comenzamos con una consulta gratuita para entender tus necesidades y propuestas visuales antes de definir el presupuesto final."
+  },
+  {
+    pregunta: "¿Qué hace a sus procesos diferentes?",
+    respuesta: "Nuestro proceso es limpio y eficiente. Utilizamos técnicas de instalación que minimizan el polvo y las molestias, permitiendo que continúes con tu rutina diaria durante la obra."
+  },
+  {
+    pregunta: "¿Aceptan proyectos de remodeling completo?",
+    respuesta: "Sí, tenemos experiencia en proyectos de remodeling integral tanto residenciales como comerciales. Nuestro equipo puede manejar desde espacios pequeños hasta viviendas completas."
+  }
+];
+---
+
+<section class="py-24 md:py-32 bg-gray-light">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-nogal text-sm tracking-[0.3em] uppercase">FAQ</span>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4">
+        Preguntas Frecuentes
+      </h2>
+    </div>
+    
+    <div class="space-y-4" id="faq-container">
+      {faqs.map((faq, index) => (
+        <div class="faq-item bg-white-pure overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-light/50 transition-colors" data-index={index}>
+            <span class="font-medium text-charcoal pr-4">{faq.pregunta}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-nogal flex-shrink-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-6">
+            <p class="text-charcoal-light/70 font-light leading-relaxed">{faq.respuesta}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqToggles = document.querySelectorAll('.faq-toggle');
+  
+  faqToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const content = toggle.nextElementSibling;
+      const icon = toggle.querySelector('svg');
+      
+      if (content?.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon?.classList.add('rotate-180');
+      } else {
+        content?.classList.add('hidden');
+        icon?.classList.remove('rotate-180');
+      }
+    });
+  });
+</script>

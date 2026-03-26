@@ -1,0 +1,72 @@
+---
+const features = [
+  {
+    titulo: "Cocinas Premium",
+    descripcion: "Diseños de cocinas en madera natural con acabados de lujo",
+    imagen: "/Carpintería-moderna-img/muku-wood-kitchen-grid-style-tall-cabinets-scaled.webp",
+    link: "/servicios#fachadas"
+  },
+  {
+    titulo: "Fachadas Modernas",
+    descripcion: "Revestimientos exteriores que transforman la apariencia",
+    imagen: "/Carpintería-moderna-img/Mountbatten-Project-Watermark10-1536x1536.jpg",
+    link: "/servicios#fachadas"
+  },
+  {
+    titulo: "Interiores Elegantes",
+    descripcion: "Espacios diseñados con precisión y materiales premium",
+    imagen: "/Carpintería-moderna-img/apartment-j-modern-interior-design-groningen-01.jpg",
+    link: "/servicios#paneleria"
+  },
+  {
+    titulo: "Detalle Artesanal",
+    descripcion: "Acabados que muestran la belleza de la madera",
+    imagen: "/Carpintería-moderna-img/muku-wood-drawer-brass-handle-design-kongacph-scaled.webp",
+    link: "/servicios#paneleria"
+  },
+  {
+    titulo: "Diseño Japandi",
+    descripcion: "Minimalismo japonés con calidez escandinava",
+    imagen: "/Carpintería-moderna-img/rustic-japanese-kitchen-muku-wood-kongacph-scaled.webp",
+    link: "/servicios#paneleria"
+  },
+  {
+    titulo: "Espacios Abiertos",
+    descripcion: "Diseño fluido que conecta ambientes",
+    imagen: "/Carpintería-moderna-img/mountbatten-june-2025-watermark-10.jpg",
+    link: "/servicios#iluminacion"
+  }
+];
+---
+
+<section class="py-24 md:py-32 bg-white-pure">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-nogal text-sm tracking-[0.3em] uppercase">Lo que hacemos</span>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4">
+        Expertos en Madera
+      </h2>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {features.map((feature, index) => (
+        <a href={feature.link} class="group relative overflow-hidden block">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img 
+              src={feature.imagen} 
+              alt={feature.titulo}
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-white-pure">
+            <h3 class="font-serif text-2xl mb-2">{feature.titulo}</h3>
+            <p class="text-white-pure/70 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {feature.descripcion}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

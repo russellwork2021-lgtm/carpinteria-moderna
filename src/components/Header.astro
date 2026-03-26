@@ -1,0 +1,58 @@
+---
+const navItems = [
+  { label: "Inicio", href: "/" },
+  { label: "Nosotros", href: "/nosotros" },
+  { label: "Servicios", href: "/servicios" },
+  { label: "Galería", href: "/galeria" },
+  { label: "Contacto", href: "/contacto" },
+];
+---
+
+<header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-white-pure/95 backdrop-blur-md shadow-sm transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="font-serif text-xl text-charcoal flex items-center gap-2">
+      <span class="text-nogal">Carpintería</span>
+      <span>Moderna</span>
+    </a>
+    
+    <nav class="hidden md:flex items-center gap-8">
+      {navItems.map((item) => (
+        <a href={item.href} class="text-sm text-charcoal/70 hover:text-nogal transition-colors">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    
+    <button id="menu-toggle" class="md:hidden text-charcoal" aria-label="Menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+  
+  <div id="mobile-menu" class="md:hidden hidden bg-white-pure border-t">
+    <nav class="flex flex-col p-6 gap-4">
+      {navItems.map((item) => (
+        <a href={item.href} class="text-charcoal/70 hover:text-nogal py-2">{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const header = document.getElementById('main-header');
+  
+  menuToggle?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('shadow-md');
+    } else {
+      header?.classList.remove('shadow-md');
+    }
+  });
+</script>

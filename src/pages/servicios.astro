@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const servicios = [
+  {
+    id: "cocinas",
+    titulo: "Cocinas Premium",
+    descripcion: "Diseños de cocinas que combinan funcionalidad con elegancia. Desde el estilo japonés Muku hasta el moderno clásico Roots, creamos espacios donde la cocina se convierte en el corazón del hogar.",
+    caracteristicas: [
+      "Madera natural de nogal y roble",
+      "Herrajes de primera calidad",
+      "Iluminación LED integrada",
+      "Diseño personalizado",
+      "Acabados premium"
+    ],
+    imagen: "/Carpintería-moderna-img/roots-kitchen-scaled.webp"
+  },
+  {
+    id: "fachadas",
+    titulo: "Fachadas Modernas",
+    descripcion: "Transformamos la apariencia exterior de tu edificio con revestimientos de madera de alta calidad. Sistemas que combinan estética elegante con durabilidad excepcional.",
+    caracteristicas: [
+      "Revestimientos de madera natural",
+      "Sistemas de fijación oculta",
+      "Resistencia climática",
+      "Mantenimiento mínimo",
+      "Aislamiento térmico"
+    ],
+    imagen: "/Carpintería-moderna-img/Mountbatten-Project-Watermark10-1536x1536.jpg"
+  },
+  {
+    id: "paneleria",
+    titulo: "Panelería Decorativa",
+    descripcion: "Creamos ambientes únicos con paneles de madera diseñados a la medida. Desde muros completos hasta detalles arquitectónicos, nuestra panelería aporta textura y sofisticación.",
+    caracteristicas: [
+      "Diseños personalizados",
+      "Múltiples acabados",
+      "Iluminación LED integrada",
+      "Acústica mejorada",
+      "Instalación limpia"
+    ],
+    imagen: "/Carpintería-moderna-img/modern-japanese-muku-kitchen-grid-cabinetry-scaled.webp"
+  },
+  {
+    id: "iluminacion",
+    titulo: "Sistemas de Iluminación",
+    descripcion: "La iluminación LED integrada transforma tus espacios, resaltando la belleza de cada detalle. Diseños que combinan funcionalidad con estética.",
+    caracteristicas: [
+      "LED empotrado",
+      "Control inteligente",
+      "Temperatura ajustable",
+      "Eficiencia energética",
+      "Diseño invisible"
+    ],
+    imagen: "/Carpintería-moderna-img/apartment-j-modern-interior-design-groningen-01.jpg"
+  },
+  {
+    id: "banos",
+    title: "Baños de Lujo",
+    descripcion: "Diseñamos baños spa con la combinación perfecta de mármol y madera. Espacios de relajación que combinan funcionalidad con estética de spa.",
+    caracteristicas: [
+      "Mármol de primera calidad",
+      "Carpintería en madera tratada",
+      "Iluminación ambiental",
+      "Detalles de lujo",
+      "Diseño spa"
+    ],
+    imagen: "/Carpintería-moderna-img/Mountbatten-Project-Watermark14-1229x1536.jpg"
+  },
+  {
+    id: "closets",
+    titulo: "Walk-in Closets",
+    descripcion: "Vestidores diseñados a la medida que maximizan el espacio y la organización. Carpintería de diseño con los mejores materiales.",
+    caracteristicas: [
+      "Diseño a medida",
+      "Sistemas de organización",
+      "Iluminación LED",
+      "Materiales premium",
+      "Acabados personalizados"
+    ],
+    imagen: "/Carpintería-moderna-img/Mountbatten-Project-Watermark15-1536x1229.jpg"
+  }
+];
+---
+
+<Layout title="Servicios - Carpintería Moderna">
+  <Header />
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="relative h-[50vh] overflow-hidden">
+      <img 
+        src="/Carpintería-moderna-img/Mountbatten-Project-Watermark12-1229x1536.jpg" 
+        alt="Servicios"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="relative z-10 h-full flex items-center justify-center">
+        <div class="text-center px-6">
+          <span class="text-roble-light text-sm tracking-[0.3em] uppercase mb-4 block">Lo que hacemos</span>
+          <h1 class="font-serif text-5xl md:text-7xl text-white-pure">
+            Servicios
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios Detail -->
+    {servicios.map((servicio, index) => (
+      <section id={servicio.id} class={`py-24 md:py-32 ${index % 2 === 0 ? 'bg-white-pure' : 'bg-gray-light'}`}>
+        <div class="max-w-7xl mx-auto px-6">
+          <div class={`grid lg:grid-cols-2 gap-16 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
+            <div class={index % 2 === 1 ? 'lg:order-2' : ''}>
+              <span class="text-nogal text-sm tracking-[0.3em] uppercase">0{index + 1}</span>
+              <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4 mb-6">
+                {servicio.titulo}
+              </h2>
+              <p class="text-charcoal-light/70 font-light text-lg leading-relaxed mb-8">
+                {servicio.descripcion}
+              </p>
+              
+              <h3 class="text-charcoal font-medium mb-4">Características</h3>
+              <ul class="space-y-3 mb-8">
+                {servicio.caracteristicas.map((caracteristica) => (
+                  <li class="flex items-center gap-3 text-charcoal-light/70">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-nogal flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    {caracteristica}
+                  </li>
+                ))}
+              </ul>
+              
+              <a href="https://wa.me/18293430925?text=Hola,%20me%20interesa%20obtener%20una%20cotización%20para%20mi%20proyecto" target="_blank" class="inline-flex items-center gap-2 text-nogal hover:text-nogal-dark transition-colors">
+                <span class="tracking-wider uppercase text-sm">Solicitar cotización</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+            
+            <div class={index % 2 === 1 ? 'lg:order-1' : ''}>
+              <img 
+                src={servicio.imagen} 
+                alt={servicio.titulo}
+                class="w-full h-[400px] object-cover shadow-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <!-- Proceso -->
+    <section class="py-24 md:py-32 bg-charcoal text-white-pure">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="text-roble text-sm tracking-[0.3em] uppercase">Nuestro Proceso</span>
+          <h2 class="font-serif text-4xl md:text-5xl mt-4">
+            Cómo trabajamos
+          </h2>
+        </div>
+        
+        <div class="grid md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-nogal flex items-center justify-center mx-auto mb-6 text-2xl font-serif">01</div>
+            <h3 class="font-serif text-xl mb-3">Consulta</h3>
+            <p class="text-white-pure/60 text-sm">Evaluamos tus necesidades y visión</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-nogal flex items-center justify-center mx-auto mb-6 text-2xl font-serif">02</div>
+            <h3 class="font-serif text-xl mb-3">Diseño</h3>
+            <p class="text-white-pure/60 text-sm">Creamos propuestas personalizadas</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-nogal flex items-center justify-center mx-auto mb-6 text-2xl font-serif">03</div>
+            <h3 class="font-serif text-xl mb-3">Producción</h3>
+            <p class="text-white-pure/60 text-sm">Fabricamos con los más altos estándares</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-nogal flex items-center justify-center mx-auto mb-6 text-2xl font-serif">04</div>
+            <h3 class="font-serif text-xl mb-3">Instalación</h3>
+            <p class="text-white-pure/60 text-sm">Ejecutamos con precisión y limpieza</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-nogal text-white-pure">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="font-serif text-4xl md:text-5xl mb-6">
+          ¿Listo para comenzar tu proyecto?
+        </h2>
+        <p class="text-white-pure/80 text-lg mb-8">
+          Contáctanos y descubre cómo podemos transformar tu espacio
+        </p>
+        <a 
+          href="/contacto"
+          class="inline-block bg-white-pure text-nogal px-10 py-4 hover:bg-gray-light transition-colors text-sm tracking-wider uppercase font-medium"
+        >
+          Contáctanos
+        </a>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

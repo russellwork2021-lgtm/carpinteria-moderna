@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Stats from '../components/Stats.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import VideoCarousel from '../components/VideoCarousel.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FAQ from '../components/FAQ.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Carpintería Moderna - Diseño de Interiores y Carpintería Arquitectónica">
+  <Header />
+  <main>
+    <Hero />
+    <Features />
+    <Stats />
+    <FeaturedProject />
+    <Testimonials />
+    <FAQ />
+    <VideoCarousel />
+    
+    <!-- CTA Section -->
+    <section class="py-24 bg-nogal text-white-pure">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="font-serif text-4xl md:text-5xl mb-6">
+          ¿Listo para transformar tu espacio?
+        </h2>
+        <p class="text-white-pure/80 text-lg mb-8">
+          Descubre cómo podemos hacer realidad tu visión con la elegancia de la madera
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a 
+            href="https://wa.me/18293430925?text=Hola,%20me%20interesa%20obtener%20una%20cotización%20para%20mi%20proyecto"
+            target="_blank"
+            class="bg-white-pure text-nogal px-10 py-4 hover:bg-gray-light transition-colors text-sm tracking-wider uppercase font-medium"
+          >
+            Solicitar Cotización
+          </a>
+          <a 
+            href="/nosotros"
+            class="border border-white-pure/60 text-white-pure px-10 py-4 hover:bg-white-pure hover:text-nogal transition-colors text-sm tracking-wider uppercase"
+          >
+            Conócenos
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+  
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+  
+  document.querySelectorAll('section').forEach(el => {
+    el.classList.add('animate-on-scroll');
+    observer.observe(el);
+  });
+</script>

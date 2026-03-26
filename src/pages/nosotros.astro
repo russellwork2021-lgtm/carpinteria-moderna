@@ -1,0 +1,196 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Sobre Nosotros - Carpintería Moderna">
+  <Header />
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="relative h-[60vh] overflow-hidden">
+      <img 
+        src="/Carpintería-moderna-img/apartment-j-modern-interior-design-groningen-01.jpg" 
+        alt="Sobre nosotros - Carpintería Moderna"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="relative z-10 h-full flex items-center justify-center">
+        <div class="text-center px-6">
+          <span class="text-roble-light text-sm tracking-[0.3em] uppercase mb-4 block">Conócenos</span>
+          <h1 class="font-serif text-5xl md:text-7xl text-white-pure">
+            Sobre Nosotros
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historia Section -->
+    <section class="py-24 md:py-32 bg-white-pure">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <span class="text-nogal text-sm tracking-[0.3em] uppercase">Nuestra Historia</span>
+            <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4 mb-6">
+              Una pasión por la excelencia en cada detalle
+            </h2>
+            <div class="space-y-4 text-charcoal-light/70 font-light text-lg leading-relaxed">
+              <p>
+                Fundada con la visión de transformar espacios mediante la elegancia de la madera, <strong>Carpintería Moderna</strong> ha evolucionado hasta convertirse en referente del diseño de interiores y la carpintería arquitectónica de alta gama.
+              </p>
+              <p>
+                Nuestro equipo combina técnicas tradicionales de carpintería con tecnología de vanguardia para crear soluciones que no solo son hermosas, sino también funcionales y duraderas.
+              </p>
+              <p>
+                Cada proyecto que emprendemos es una oportunidad de superar expectativas y crear espacios que cuenten historias.
+              </p>
+            </div>
+          </div>
+          <div class="relative">
+            <img 
+              src="/Carpintería-moderna-img/rustic-japanese-kitchen-muku-wood-kongacph-scaled.webp" 
+              alt="Historia de Carpintería Moderna"
+              class="w-full h-[500px] object-cover"
+            />
+            <div class="absolute -bottom-8 -left-8 bg-nogal p-8 text-white-pure max-w-xs hidden md:block">
+              <p class="font-serif text-lg italic">"La tradición se encuentra con la innovación"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores Section -->
+    <section class="py-24 md:py-32 bg-gray-light">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="text-nogal text-sm tracking-[0.3em] uppercase">Nuestros Valores</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4">
+            Lo que nos define
+          </h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white-pure p-10 text-center hover:shadow-xl transition-shadow duration-300">
+            <div class="w-16 h-16 bg-nogal/10 flex items-center justify-center mx-auto mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-nogal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-charcoal mb-4">Calidad Premium</h3>
+            <p class="text-charcoal-light/70 font-light">
+              Utilizamos únicamente materiales de la más alta calidad, seleccionados cuidadosamente para garantizar durabilidad y belleza duradera.
+            </p>
+          </div>
+          
+          <div class="bg-white-pure p-10 text-center hover:shadow-xl transition-shadow duration-300">
+            <div class="w-16 h-16 bg-nogal/10 flex items-center justify-center mx-auto mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-nogal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-charcoal mb-4">Eficiencia en Procesos</h3>
+            <p class="text-charcoal-light/70 font-light">
+              Procesos de instalación limpios y eficientes que minimizan las molestias, delivering resultados extraordinarios sin complicaciones.
+            </p>
+          </div>
+          
+          <div class="bg-white-pure p-10 text-center hover:shadow-xl transition-shadow duration-300">
+            <div class="w-16 h-16 bg-nogal/10 flex items-center justify-center mx-auto mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-nogal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-charcoal mb-4">Pasión por el Diseño</h3>
+            <p class="text-charcoal-light/70 font-light">
+              Cada proyecto es una oportunidad de crear algo único, combinando funcionalidad con estética para superar expectativas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo / Proceso Visual -->
+    <section class="py-24 md:py-32 bg-white-pure">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="text-nogal text-sm tracking-[0.3em] uppercase">Nuestro Enfoque</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4">
+            Diseño que Inspira
+          </h2>
+        </div>
+        
+        <div class="grid md:grid-cols-4 gap-4">
+          <div class="group">
+            <div class="aspect-square overflow-hidden mb-4">
+              <img 
+                src="/Carpintería-moderna-img/Mountbatten-Project-Watermark13-1536x853.jpg" 
+                alt="Diseño"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">Diseño</h3>
+            <p class="text-nogal text-sm">Conceptualización</p>
+          </div>
+          
+          <div class="group">
+            <div class="aspect-square overflow-hidden mb-4">
+              <img 
+                src="/Carpintería-moderna-img/tall-cabinetry-muku-wood-kitchen-kongacph-scaled.webp" 
+                alt="Producción"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">Producción</h3>
+            <p class="text-nogal text-sm">Fabricación</p>
+          </div>
+          
+          <div class="group">
+            <div class="aspect-square overflow-hidden mb-4">
+              <img 
+                src="/Carpintería-moderna-img/mountbatten-june-2025-watermark-5.jpg" 
+                alt="Instalación"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">Instalación</h3>
+            <p class="text-nogal text-sm">Ejecución</p>
+          </div>
+          
+          <div class="group">
+            <div class="aspect-square overflow-hidden mb-4">
+              <img 
+                src="/Carpintería-moderna-img/apartment-j-modern-interior-design-groningen-01.jpg" 
+                alt="Resultado"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">Resultado</h3>
+            <p class="text-nogal text-sm">Excelencia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-nogal text-white-pure">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="font-serif text-4xl md:text-5xl mb-6">
+          ¿Listo para transformar tu espacio?
+        </h2>
+        <p class="text-white-pure/80 text-lg mb-8">
+          Contáctanos y descubre cómo podemos hacer realidad tu visión
+        </p>
+        <a 
+          href="/contacto"
+          class="inline-block bg-white-pure text-nogal px-10 py-4 hover:bg-gray-light transition-colors text-sm tracking-wider uppercase font-medium"
+        >
+          Contáctanos
+        </a>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

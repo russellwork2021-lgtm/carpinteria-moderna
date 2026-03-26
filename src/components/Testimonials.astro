@@ -1,0 +1,159 @@
+---
+const testimonios = [
+  {
+    nombre: "María Elena González",
+    cargo: "Cliente Residencial",
+    texto: "Transformaron completamente nuestra sala con paneles de madera que superaron nuestras expectativas. El proceso de instalación fue increíblemente limpio y profesional.",
+    imagen: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=face"
+  },
+  {
+    nombre: "Carlos Mendoza",
+    cargo: "Arquitecto",
+    texto: "Como arquitecto, trabajo con muchos contratistas. Carpintería Moderna destaca por su calidad de acabados y atención al detalle. Son mi opción preferida para proyectos de lujo.",
+    imagen: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face"
+  },
+  {
+    nombre: "Roberto Fuentes",
+    cargo: "Cliente Residencial",
+    texto: "Nuestra cocina quedó spectaculares. El diseño japandi que nos propusieron combina perfectamente con el estilo de nuestra casa. El equipo fue muy profesional desde el inicio.",
+    imagen: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face"
+  },
+  {
+    nombre: "Ana López",
+    cargo: "Empresaria",
+    texto: "El trabajo realizado en nuestra oficina superó todas las expectativas. La atención al detalle y la calidad de los materiales son incomparables. Totalmente recomendados.",
+    imagen: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face"
+  },
+  {
+    nombre: "Javier Herrera",
+    cargo: "Inmobiliario",
+    texto: "Como profesional inmobiliario, recomiendo Carpintería Moderna a todos mis clientes. Su trabajo agrega valor real a cada propiedad.",
+    imagen: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face"
+  }
+];
+---
+
+<section class="py-24 md:py-32 bg-white-pure overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-nogal text-sm tracking-[0.3em] uppercase">Testimonios</span>
+      <h2 class="font-serif text-4xl md:text-5xl text-charcoal mt-4">
+        Lo que dicen nuestros clientes
+      </h2>
+    </div>
+    
+    <div class="relative">
+      <!-- Carrusel Container -->
+      <div id="testimonial-carousel" class="overflow-hidden">
+        <div id="testimonial-track" class="flex transition-transform duration-500 ease-out">
+          {testimonios.map((testimonio, index) => (
+            <div class="testimonial-slide w-full flex-shrink-0 px-4">
+              <div class="max-w-3xl mx-auto">
+                <div class="bg-gray-light p-8 md:p-12 text-center">
+                  <div class="flex gap-1 mb-6 justify-center">
+                    {[...Array(5)].map(() => (
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-roble" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                    ))}
+                  </div>
+                  <p class="text-charcoal-light/70 font-light italic text-lg md:text-xl mb-8 leading-relaxed">
+                    "{testimonio.texto}"
+                  </p>
+                  <div class="flex items-center justify-center gap-4">
+                    <img 
+                      src={testimonio.imagen} 
+                      alt={testimonio.nombre}
+                      class="w-16 h-16 rounded-full object-cover border-3 border-nogal"
+                      loading="lazy"
+                    />
+                    <div class="text-left">
+                      <h4 class="font-medium text-charcoal">{testimonio.nombre}</h4>
+                      <span class="text-sm text-nogal">{testimonio.cargo}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Botones de navegación -->
+      <button id="prev-btn" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:translate-x-0 w-12 h-12 bg-white-pure shadow-lg rounded-full flex items-center justify-center hover:bg-gray-light transition-colors z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-charcoal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      
+      <button id="next-btn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-0 w-12 h-12 bg-white-pure shadow-lg rounded-full flex items-center justify-center hover:bg-gray-light transition-colors z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-charcoal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Indicadores -->
+      <div class="flex justify-center gap-2 mt-8" id="carousel-indicators">
+        {testimonios.map((_, index) => (
+          <button 
+            class="indicator w-3 h-3 rounded-full bg-gray-light hover:bg-nogal transition-colors" 
+            data-index={index}
+          ></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById('testimonial-track');
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const indicators = document.querySelectorAll('.indicator');
+  
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+
+  function updateCarousel() {
+    if (track) {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+    
+    indicators.forEach((ind, i) => {
+      if (i === currentIndex) {
+        ind.classList.add('bg-nogal');
+        ind.classList.remove('bg-gray-light');
+      } else {
+        ind.classList.remove('bg-nogal');
+        ind.classList.add('bg-gray-light');
+      }
+    });
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % totalSlides;
+    updateCarousel();
+  }
+
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+  }
+
+  nextBtn?.addEventListener('click', nextSlide);
+  prevBtn?.addEventListener('click', prevSlide);
+  
+  indicators.forEach((ind) => {
+    ind.addEventListener('click', () => {
+      currentIndex = parseInt(ind.getAttribute('data-index') || '0');
+      updateCarousel();
+    });
+  });
+
+  // Auto-play cada 5 segundos
+  setInterval(nextSlide, 5000);
+
+  // Inicializar
+  updateCarousel();
+</script>

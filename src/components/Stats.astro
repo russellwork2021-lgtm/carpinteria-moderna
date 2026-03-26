@@ -1,0 +1,21 @@
+---
+const stats = [
+  { numero: "15+", texto: "Años de experiencia" },
+  { numero: "500+", texto: "Proyectos completados" },
+  { numero: "100%", texto: "Clientes satisfechos" },
+  { numero: "∞", texto: "Compromiso con calidad" }
+];
+---
+
+<section class="py-20 bg-nogal text-white-pure">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+      {stats.map((stat) => (
+        <div class="text-center">
+          <span class="block font-serif text-5xl md:text-6xl mb-2">{stat.numero}</span>
+          <span class="text-white-pure/70 text-sm tracking-wider uppercase">{stat.texto}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
